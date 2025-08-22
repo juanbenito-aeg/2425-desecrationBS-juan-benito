@@ -1,5 +1,6 @@
 import Die from "./die.mjs";
 import TrainingGround from "./trainingGround.mjs";
+import Combat from "./combat.mjs";
 import { getDBData } from "./utils.mjs";
 
 const dbData = await getDBData();
@@ -16,3 +17,6 @@ const fighters = [
   trainingGround.createSuperHero(),
   trainingGround.createVillain(),
 ];
+
+const combat = new Combat(dice, fighters);
+combat.execute();
