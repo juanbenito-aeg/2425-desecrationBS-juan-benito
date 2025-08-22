@@ -5,4 +5,9 @@ const DieID = {
   D100: 3,
 };
 
-export { DieID };
+const Fighter = {
+  SUPERHERO: 0,
+  VILLAIN: 1,
+};
+
+export { DieID, Fighter };
