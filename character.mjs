@@ -45,6 +45,15 @@ export default class Character {
     return normalDamage;
   }
 
+  _calculateCriticalDamage(criticalDamageCalculationChunk) {
+    const criticalDamage = Math.ceil(
+      ((this.intelligence * this.durability) / 100) *
+        criticalDamageCalculationChunk
+    );
+
+    return criticalDamage;
+  }
+
   _getInflictedDamageOnOpponentStr(d20RollResult, damage) {
     const additionalStr = d20RollResult < 18 ? ", empuña su arma" : "";
 

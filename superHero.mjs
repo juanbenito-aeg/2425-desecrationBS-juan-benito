@@ -46,22 +46,19 @@ export default class SuperHero extends Character {
       damage = this._calculateNormalDamage(d20RollResult);
 
       if (d20RollResult > 17) {
-        const criticalDamageCalculationChunk =
-          (this.intelligence * this.durability) / 100;
+        // |||||||||||| CRITICAL HIT
+
+        let criticalDamageCalculationChunk;
 
         if (d20RollResult === 18) {
-          damage += Math.ceil(
-            criticalDamageCalculationChunk * dice[DieID.D3].roll()
-          );
+          criticalDamageCalculationChunk = dice[DieID.D3].roll();
         } else if (d20RollResult === 19) {
-          damage += Math.ceil(
-            criticalDamageCalculationChunk * dice[DieID.D3].roll(2)
-          );
+          criticalDamageCalculationChunk = dice[DieID.D3].roll(2);
         } else {
-          damage += Math.ceil(
-            criticalDamageCalculationChunk * dice[DieID.D5].roll(3)
-          );
+          criticalDamageCalculationChunk = dice[DieID.D5].roll(3);
         }
+
+        damage += this._calculateCriticalDamage(criticalDamageCalculationChunk);
 
         inflictedDamageStr = "CRITICAL HIT! ";
       }

@@ -31,22 +31,19 @@ export default class Villain extends Character {
     let inflictedDamageStr = "";
 
     if (d20RollResult > 17) {
-      const criticalDamageCalculationChunk =
-        (this.intelligence * this.durability) / 100;
+      // |||||||||||| CRITICAL HIT
+
+      let criticalDamageCalculationChunk;
 
       if (d20RollResult === 18) {
-        damage += Math.ceil(
-          criticalDamageCalculationChunk * dice[DieID.D3].roll(2)
-        );
+        criticalDamageCalculationChunk = dice[DieID.D3].roll(2);
       } else if (d20RollResult === 19) {
-        damage += Math.ceil(
-          criticalDamageCalculationChunk * dice[DieID.D3].roll(3)
-        );
+        criticalDamageCalculationChunk = dice[DieID.D3].roll(3);
       } else {
-        damage += Math.ceil(
-          criticalDamageCalculationChunk * dice[DieID.D5].roll(4)
-        );
+        criticalDamageCalculationChunk = dice[DieID.D5].roll(4);
       }
+
+      damage += this._calculateCriticalDamage(criticalDamageCalculationChunk);
 
       inflictedDamageStr = "CRITICAL HIT! ";
     }
