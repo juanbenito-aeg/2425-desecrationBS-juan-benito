@@ -37,9 +37,15 @@ export default class Die {
     return values;
   }
 
-  roll() {
+  roll(numberOfRolls = 1) {
     const highestValue = this.values[this.values.length - 1];
-    const result = Math.floor(Math.random() * highestValue) + 1;
+
+    let result = 0;
+
+    for (let i = 0; i < numberOfRolls; i++) {
+      result += Math.floor(Math.random() * highestValue) + 1;
+    }
+
     return result;
   }
 }
